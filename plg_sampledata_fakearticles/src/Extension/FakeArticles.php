@@ -12,6 +12,7 @@ namespace Teeman\Plugin\SampleData\FakeArticles\Extension;
 
 use Joomla\CMS\Event\Plugin\AjaxEvent;
 use Joomla\CMS\Event\SampleData\GetOverviewEvent;
+use Joomla\CMS\Filter\OutputFilter;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Session\Session;
@@ -242,6 +243,6 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
      */
     private function uniqueAlias(string $title, int $number): string
     {
-        return \Joomla\CMS\Filter\OutputFilter::stringURLSafe($title . '-' . $number . '-' . bin2hex(random_bytes(3)));
+        return OutputFilter::stringURLSafe($title);
     }
 }
