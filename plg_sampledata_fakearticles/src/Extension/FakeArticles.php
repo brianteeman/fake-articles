@@ -144,19 +144,28 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
                     'catid' => $categoryId,
                     'access' => 1,
                     'language' => '*',
-                    'created' => \Joomla\CMS\Factory::getDate()->toSql(),
+                    'created' => \\Joomla\\CMS\\Factory::getDate()->toSql(),
                     'created_by' => (int) $this->getApplication()->getIdentity()->id,
-                    'publish_up' => \Joomla\CMS\Factory::getDate()->toSql(),
+                    'publish_up' => \\Joomla\\CMS\\Factory::getDate()->toSql(),
                     'attribs' => '{}',
                     'metadata' => '{}',
                     'images' => '{}',
                     'urls' => '{}',
                     'version' => 1,
                     'ordering' => 0,
-                ]);
+                ])) {
+                    throw new \\RuntimeException($article->getError());
+                }
 
-                if (!$article->check() || !$article->store()) {
-                    throw new \RuntimeException($article->getError());
+                if (!$article->check() || !$article->store(true)) {
+                    throw new \\RuntimeException($article->getError());
+                }
+
+                $workflow = new Workflow('com_content.article', $this->getApplication(), $this->getDatabase());
+                $stageId = $workflow->getDefaultStageByCategory($categoryId);
+
+                if (!$stageId || !$workflow->createAssociation((int) $article->get('id'), (int) $stageId)) {
+                    throw new \\RuntimeException('Unable to create the workflow association for the article.');
                 }
 
                 $created++;
