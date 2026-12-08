@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<changelogs>
+    <changelog>
+        <element>plg_sampledata_fakearticles</element>
+        <type>plugin</type>
+        <version>0.1.0</version>
+        <releasedate>2026-12-08</releasedate>
+        <infourl>https://github.com/brianteeman/fake-articles</infour>
+        <description>Initial development version.</description>
+        <children>
+            <child>
+                <name>Generate sample articles</name>
+                <description>Create placeholder Joomla articles using locally bundled English public-domain text.</description>
+            </child>
+        </children>
+    </changelog>
+</changelogs>
