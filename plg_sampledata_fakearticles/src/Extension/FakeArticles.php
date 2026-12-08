@@ -140,6 +140,7 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
                     'title' => $title,
                     'alias' => $this->uniqueAlias($title, $i + 1),
                     'introtext' => $introtext,
+                    'note' => 'Test content generated automatically for display testing.',
                     'fulltext' => '',
                     'state' => 1,
                     'catid' => $categoryId,
