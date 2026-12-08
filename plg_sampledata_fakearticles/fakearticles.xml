@@ -20,6 +20,15 @@
         <fields name="params">
             <fieldset name="basic">
                 <field
+                    name="data_attribution"
+                    type="note"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_DATA_ATTRIBUTION_LABEL"
+                    description="PLG_SAMPLEDATA_FAKEARTICLES_DATA_ATTRIBUTION_DESC"
+                    class="alert alert-info w-100"
+                />
+            </fieldset>
+            <fieldset name="article" label="PLG_SAMPLEDATA_FAKEARTICLES_FIELDSET_ARTICLE_LABEL">
+                <field
                     name="category_id"
                     type="category"
                     label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_CATEGORY_LABEL"
@@ -88,6 +97,15 @@
                     min="1"
                     max="30"
                     filter="integer"
+                />
+            </fieldset>
+            <fieldset name="image" label="PLG_SAMPLEDATA_FAKEARTICLES_FIELDSET_IMAGE_LABEL">
+                <field
+                    name="warning"
+                    type="note"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_PATIENCE_LABEL"
+                    description="PLG_SAMPLEDATA_FAKEARTICLES_PATIENCE_DESC"
+                    class="alert alert-info w-100"
                 />
                 <field
                     name="include_intro_image"
