@@ -147,7 +147,7 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
                     'title' => $title,
                     'alias' => OutputFilter::stringURLSafe($title),
                     'introtext' => $introtext,
-                    'note' => 'Test content generated automatically for display testing.',
+                    'note' => Text::_('PLG_SAMPLEDATA_FAKEARTICLES_ARTICLE_NOTE'),
                     'fulltext' => $fulltext,
                     'state' => 1,
                     'catid' => $categoryId,
