@@ -89,6 +89,54 @@
                     max="30"
                     filter="integer"
                 />
+                <field
+                    name="include_intro_image"
+                    type="radio"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_INCLUDE_INTRO_IMAGE_LABEL"
+                    default="0"
+                    class="btn-group btn-group-yesno"
+                    layout="joomla.form.field.radio.switcher"
+                >
+                    <option value="1">JYES</option>
+                    <option value="0">JNO</option>
+                </field>
+                <field
+                    name="intro_image_size"
+                    type="list"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_INTRO_IMAGE_SIZE_LABEL"
+                    default="400x300"
+                >
+                    <option value="400x300">400x300 (4:3)</option>
+                    <option value="400x225">400x225 (16:9)</option>
+                </field>
+                <field
+                    name="include_full_image"
+                    type="radio"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_INCLUDE_FULL_IMAGE_LABEL"
+                    default="0"
+                    class="btn-group btn-group-yesno"
+                    layout="joomla.form.field.radio.switcher"
+                >
+                    <option value="1">JYES</option>
+                    <option value="0">JNO</option>
+                </field>
+                <field
+                    name="full_image_size"
+                    type="list"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_FULL_IMAGE_SIZE_LABEL"
+                    default="800x600"
+                >
+                    <option value="800x600">800x600 (4:3)</option>
+                    <option value="800x450">800x450 (16:9)</option>
+                </field>
+                <field
+                    name="image_folder"
+                    type="text"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_IMAGE_FOLDER_LABEL"
+                    description="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_IMAGE_FOLDER_DESC"
+                    default="images/test-articles"
+                    filter="string"
+                />
             </fieldset>
         </fields>
     </config>
