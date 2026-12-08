@@ -164,10 +164,11 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
                 $fulltext = $this->buildArticleText($sentences, $paragraphCount, 3, 6);
 
                 $images = [];
+                $imageSeed = bin2hex(random_bytes(8));
                 $imageAlt = Text::_('PLG_SAMPLEDATA_FAKEARTICLES_IMAGE_ALT');
 
                 if ($includeIntroImage) {
-                    $imagePath = $this->downloadArticleImage($introDimensions[0], $introDimensions[1], $imageFolder, 'intro');
+                    $imagePath = $this->downloadArticleImage($introDimensions[0], $introDimensions[1], $imageFolder, 'intro', $imageSeed);
                     if ($imagePath !== '') {
                         $images['image_intro'] = $imagePath;
                         $images['image_intro_alt'] = $imageAlt;
@@ -176,7 +177,7 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
                 }
 
                 if ($includeFullImage) {
-                    $imagePath = $this->downloadArticleImage($fullDimensions[0], $fullDimensions[1], $imageFolder, 'full');
+                    $imagePath = $this->downloadArticleImage($fullDimensions[0], $fullDimensions[1], $imageFolder, 'full', $imageSeed);
                     if ($imagePath !== '') {
                         $images['image_fulltext'] = $imagePath;
                         $images['image_fulltext_alt'] = $imageAlt;
@@ -255,11 +256,11 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
      *
      * Image failures are deliberately non-fatal: the article can still be created.
      */
-    private function downloadArticleImage(int $width, int $height, string $imageFolder, string $prefix): string
+    private function downloadArticleImage(int $width, int $height, string $imageFolder, string $prefix, string $seed): string
     {
         $filename = $prefix . '-' . bin2hex(random_bytes(8)) . '.jpg';
         $destination = JPATH_ROOT . '/' . $imageFolder . '/' . $filename;
-        $url = 'https://picsum.photos/seed/' . bin2hex(random_bytes(8)) . '/' . $width . '/' . $height;
+        $url = 'https://picsum.photos/seed/' . rawurlencode($seed) . '/' . $width . '/' . $height;
 
         try {
             $response = HttpFactory::getHttp()->get($url, [], 60);
