@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<changelogs>
+    <changelog>
+        <element>plg_sampledata_fakearticles</element>
+        <type>plugin</type>
+        <version>1.0.0</version>
+        <releasedate>2026-12-08</releasedate>
+        <infourl>https://github.com/brianteeman/fake-articles</infour>
+        <description>Initial release of Fake Articles.</description>
+        <children>
+            <child>
+                <name>Generate sample articles</name>
+                <description>Create published test articles with configurable intro and full text, unique titles and language-aware article settings.</description>
+            </child>
+            <child>
+                <name>Optional article images</name>
+                <description>Download matching intro and full article images from Lorem Picsum, with configurable dimensions and image folder.</description>
+            </child>
+        </children>
+    </changelog>
+</changelogs>

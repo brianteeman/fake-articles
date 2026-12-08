@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<updates>
+    <update>
+        <name>Fake Articles</name>
+        <description>Generate sample articles for development and display testing.</description>
+        <element>fakearticles</element>
+        <type>plugin</type>
+        <folder>sampledata</folder>
+        <version>1.0.0</version>
+        <client>administrator</client>
+        <downloads>
+            <downloadurl type="upgrade" format="zip">https://github.com/brianteeman/fake-articles/releases/latest/download/plg_sampledata_fakearticles.zip</downloadurl>
+        </downloads>
+        <tags>Testing</tags>
+        <maintainer>Brian Teeman</maintainer>
+        <maintainerurl>https://brian.teeman.net</maintainerurl>
+        <targetplatform name="joomla" version="6.[0-9]+"/>
+        <php_minimum>8.3</php_minimum>
+    </update>
+</updates>

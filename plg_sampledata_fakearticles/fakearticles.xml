@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="sampledata" method="upgrade">
+    <name>PLG_SAMPLEDATA_FAKEARTICLES</name>
+    <author>Brian Teeman</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2026 Brian Teeman</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorEmail>brian@teeman.net</authorEmail>
+    <authorUrl>https://brian.teeman.net</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_SAMPLEDATA_FAKEARTICLES_XML_DESCRIPTION</description>
+    <namespace path="src">Teeman\Plugin\SampleData\FakeArticles</namespace>
+    <files>
+        <folder plugin="fakearticles">services</folder>
+        <folder>src</folder>
+        <folder>language</folder>
+        <filename>changelog.xml</filename>
+    </files>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field
+                    name="data_attribution"
+                    type="note"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_DATA_ATTRIBUTION_LABEL"
+                    description="PLG_SAMPLEDATA_FAKEARTICLES_DATA_ATTRIBUTION_DESC"
+                    class="alert alert-info w-100"
+                />
+            </fieldset>
+            <fieldset name="article" label="PLG_SAMPLEDATA_FAKEARTICLES_FIELDSET_ARTICLE_LABEL">
+                <field
+                    name="category_id"
+                    type="category"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_CATEGORY_LABEL"
+                    extension="com_content"
+                    required="true"
+                />
+                <field
+                    name="article_count"
+                    type="number"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_COUNT_LABEL"
+                    default="50"
+                    min="1"
+                    max="5000"
+                    filter="integer"
+                />
+                <field
+                    name="min_paragraphs"
+                    type="number"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_MIN_PARAGRAPHS_LABEL"
+                    default="3"
+                    min="1"
+                    max="20"
+                    filter="integer"
+                />
+                <field
+                    name="intro_min_paragraphs"
+                    type="number"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_INTRO_MIN_PARAGRAPHS_LABEL"
+                    default="1"
+                    min="1"
+                    max="10"
+                    filter="integer"
+                />
+                <field
+                    name="intro_max_paragraphs"
+                    type="number"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_INTRO_MAX_PARAGRAPHS_LABEL"
+                    default="2"
+                    min="1"
+                    max="10"
+                    filter="integer"
+                />
+                <field
+                    name="intro_min_sentences"
+                    type="number"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_INTRO_MIN_SENTENCES_LABEL"
+                    default="2"
+                    min="1"
+                    max="10"
+                    filter="integer"
+                />
+                <field
+                    name="intro_max_sentences"
+                    type="number"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_INTRO_MAX_SENTENCES_LABEL"
+                    default="3"
+                    min="1"
+                    max="20"
+                    filter="integer"
+                />
+                <field
+                    name="max_paragraphs"
+                    type="number"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_MAX_PARAGRAPHS_LABEL"
+                    default="8"
+                    min="1"
+                    max="30"
+                    filter="integer"
+                />
+            </fieldset>
+            <fieldset name="image" label="PLG_SAMPLEDATA_FAKEARTICLES_FIELDSET_IMAGE_LABEL">
+                <field
+                    name="warning"
+                    type="note"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_PATIENCE_LABEL"
+                    description="PLG_SAMPLEDATA_FAKEARTICLES_PATIENCE_DESC"
+                    class="alert alert-info w-100"
+                />
+                <field
+                    name="include_intro_image"
+                    type="radio"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_INCLUDE_INTRO_IMAGE_LABEL"
+                    default="0"
+                    class="btn-group btn-group-yesno"
+                    layout="joomla.form.field.radio.switcher"
+                    >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field
+                    name="intro_image_size"
+                    type="list"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_INTRO_IMAGE_SIZE_LABEL"
+                    default="400x300"
+                    validdate="options"
+                    >
+                    <option value="400x300">400x300 (4:3)</option>
+                    <option value="400x225">400x225 (16:9)</option>
+                </field>
+                <field
+                    name="include_full_image"
+                    type="radio"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_INCLUDE_FULL_IMAGE_LABEL"
+                    default="0"
+                    class="btn-group btn-group-yesno"
+                    layout="joomla.form.field.radio.switcher"
+                    >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field
+                    name="full_image_size"
+                    type="list"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_FULL_IMAGE_SIZE_LABEL"
+                    default="800x600"
+                    validdate="options"
+                    >
+                    <option value="800x600">800x600 (4:3)</option>
+                    <option value="800x450">800x450 (16:9)</option>
+                </field>
+                <field
+                    name="image_folder"
+                    type="text"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_IMAGE_FOLDER_LABEL"
+                    description="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_IMAGE_FOLDER_DESC"
+                    default="images/test-articles"
+                    filter="string"
+                />
+            </fieldset>
+        </fields>
+    </config>
+    <languages>
+        <language tag="en-GB">language/en-GB/plg_sampledata_fakearticles.ini</language>
+        <language tag="en-GB">language/en-GB/plg_sampledata_fakearticles.sys.ini</language>
+    </languages>
+    <updateservers>
+        <server type="extension" name="Fake Articles Updates">https://raw.githubusercontent.com/brianteeman/fake-articles/main/update.xml</server>
+    </updateservers>
+</extension>
