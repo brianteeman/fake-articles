@@ -15,9 +15,9 @@ use Joomla\CMS\Event\SampleData\GetOverviewEvent;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Session\Session;
+use Joomla\CMS\Workflow\Workflow;
 use Joomla\Database\DatabaseAwareTrait;
 use Joomla\Event\SubscriberInterface;
-use Joomla\String\StringHelper;
 
 /**
  * Sample Data plugin for generating dummy articles.
@@ -122,8 +122,6 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
             throw new \RuntimeException(Text::_('PLG_SAMPLEDATA_FAKEARTICLES_ERROR_SOURCE'));
         }
 
-        require_once JPATH_ADMINISTRATOR . '/components/com_content/src/Table/ArticleTable.php';
-        $tableClass = '\\Joomla\\Component\\Content\\Administrator\\Table\\ArticleTable';
         $created = 0;
         $failed = 0;
 
@@ -132,9 +130,12 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
                 $title = Text::sprintf('PLG_SAMPLEDATA_FAKEARTICLES_TITLE', $i + 1);
                 $paragraphCount = random_int($minParagraphs, $maxParagraphs);
                 $introtext = $this->buildArticleText($sentences, $paragraphCount);
-                $article = new $tableClass($this->getDatabase());
+                $article = $this->getApplication()
+                    ->bootComponent('com_content')
+                    ->getMVCFactory()
+                    ->createTable('Article', 'Administrator', ['dbo' => $this->getDatabase()]);
 
-                $article->bind([
+                if (!$article->bind([
                     'title' => $title,
                     'alias' => $this->uniqueAlias($title, $i + 1),
                     'introtext' => $introtext,
