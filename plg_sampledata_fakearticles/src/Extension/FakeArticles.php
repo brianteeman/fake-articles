@@ -276,7 +276,7 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
     {
         for ($attempt = 0; $attempt < 100; $attempt++) {
             $sentence = $sentences[array_rand($sentences)];
-            $words = preg_split('/\\s+/u', trim(preg_replace('/[^\\p{L}\\p{N}\\']+/u', ' ', $sentence)));
+            $words = preg_split('/\\s+/u', trim(preg_replace("/[^\\p{L}\\p{N}']+/u", ' ', $sentence)));
 
             if (count($words) < 2) {
                 continue;
