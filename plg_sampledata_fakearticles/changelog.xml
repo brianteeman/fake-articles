@@ -3,10 +3,10 @@
     <changelog>
         <element>plg_sampledata_fakearticles</element>
         <type>plugin</type>
-        <version>0.1.0</version>
+        <version>0.2.0</version>
         <releasedate>2026-12-08</releasedate>
         <infourl>https://github.com/brianteeman/fake-articles</infour>
-        <description>Initial development version.</description>
+        <description>Add optional intro and full article images.</description>
         <children>
             <child>
                 <name>Generate sample articles</name>
