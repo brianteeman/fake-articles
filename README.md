@@ -8,3 +8,7 @@ The sample text **“The Garden That Opens”** is from [Open Stories](https://g
 
 - [Read the original story](https://github.com/penwriterink/open-stories/blob/main/stories/the-garden-that-opens.html)
 - [Open Stories repository and licence](https://github.com/penwriterink/open-stories)
+
+## Sample images
+
+Optional intro and full article images are fetched from [Lorem Picsum](https://picsum.photos/), a random image service. Images are downloaded and stored locally in the configured image folder. The image options are disabled by default.
