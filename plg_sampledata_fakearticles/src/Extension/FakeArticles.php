@@ -135,10 +135,11 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
 
         $created = 0;
         $failed = 0;
+        $usedAliases = [];
 
         for ($i = 0; $i < $count; $i++) {
             try {
-                $title = Text::sprintf('PLG_SAMPLEDATA_FAKEARTICLES_TITLE', $i + 1);
+                $title = $this->generateArticleTitle($sentences, $usedAliases);
                 $paragraphCount = random_int($minParagraphs, $maxParagraphs);
                 $introParagraphCount = random_int($introMinParagraphs, $introMaxParagraphs);
                 $introtext = $this->buildArticleText($sentences, $introParagraphCount, $introMinSentences, $introMaxSentences);
@@ -150,7 +151,7 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
 
                 if (!$article->bind([
                     'title' => $title,
-                    'alias' => $this->uniqueAlias($title, $i + 1),
+                    'alias' => OutputFilter::stringURLSafe($title),
                     'introtext' => $introtext,
                     'note' => 'Test content generated automatically for display testing.',
                     'fulltext' => $fulltext,
@@ -269,10 +270,30 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
     }
 
     /**
-     * Generate a unique alias for an article.
+     * Generate a unique title from two to four consecutive words in the source text.
      */
-    private function uniqueAlias(string $title, int $number): string
+    private function generateArticleTitle(array $sentences, array &$usedAliases): string
     {
-        return OutputFilter::stringURLSafe($title);
+        for ($attempt = 0; $attempt < 100; $attempt++) {
+            $sentence = $sentences[array_rand($sentences)];
+            $words = preg_split('/\\s+/u', trim(preg_replace('/[^\\p{L}\\p{N}\\']+/u', ' ', $sentence)));
+
+            if (count($words) < 2) {
+                continue;
+            }
+
+            $wordCount = random_int(2, min(4, count($words)));
+            $start = random_int(0, count($words) - $wordCount);
+            $title = mb_convert_case(implode(' ', array_slice($words, $start, $wordCount)), MB_CASE_TITLE, 'UTF-8');
+            $alias = OutputFilter::stringURLSafe($title);
+
+            if ($alias !== '' && !isset($usedAliases[$alias])) {
+                $usedAliases[$alias] = true;
+
+                return $title;
+            }
+        }
+
+        throw new \\RuntimeException('Unable to generate a unique article title from the sample text.');
     }
 }
