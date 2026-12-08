@@ -14,6 +14,7 @@ use Joomla\CMS\Event\Plugin\AjaxEvent;
 use Joomla\CMS\Event\SampleData\GetOverviewEvent;
 use Joomla\CMS\Filter\OutputFilter;
 use Joomla\CMS\Http\HttpFactory;
+use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Session\Session;
@@ -152,6 +153,9 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
         $created = 0;
         $failed = 0;
         $usedAliases = [];
+        $language = Multilanguage::isEnabled($this->getApplication(), $this->getDatabase())
+            ? $this->getApplication()->getLanguage()->getTag()
+            : '*';
 
         for ($i = 0; $i < $count; $i++) {
             $createdImageFiles = [];
@@ -198,7 +202,7 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
                     'state' => 1,
                     'catid' => $categoryId,
                     'access' => 1,
-                    'language' => '*',
+                    'language' => $language,
                     'created' => \Joomla\CMS\Factory::getDate()->toSql(),
                     'created_by' => (int) $this->getApplication()->getIdentity()->id,
                     'publish_up' => \Joomla\CMS\Factory::getDate()->toSql(),
