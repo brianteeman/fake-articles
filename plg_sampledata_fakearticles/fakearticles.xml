@@ -105,7 +105,7 @@
                     type="list"
                     label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_INTRO_IMAGE_SIZE_LABEL"
                     default="400x300"
-                >
+                    >
                     <option value="400x300">400x300 (4:3)</option>
                     <option value="400x225">400x225 (16:9)</option>
                 </field>
