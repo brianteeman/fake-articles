@@ -45,6 +45,42 @@
                     filter="integer"
                 />
                 <field
+                    name="intro_min_paragraphs"
+                    type="number"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_INTRO_MIN_PARAGRAPHS_LABEL"
+                    default="1"
+                    min="1"
+                    max="10"
+                    filter="integer"
+                />
+                <field
+                    name="intro_max_paragraphs"
+                    type="number"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_INTRO_MAX_PARAGRAPHS_LABEL"
+                    default="2"
+                    min="1"
+                    max="10"
+                    filter="integer"
+                />
+                <field
+                    name="intro_min_sentences"
+                    type="number"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_INTRO_MIN_SENTENCES_LABEL"
+                    default="2"
+                    min="1"
+                    max="10"
+                    filter="integer"
+                />
+                <field
+                    name="intro_max_sentences"
+                    type="number"
+                    label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_INTRO_MAX_SENTENCES_LABEL"
+                    default="3"
+                    min="1"
+                    max="20"
+                    filter="integer"
+                />
+                <field
                     name="max_paragraphs"
                     type="number"
                     label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_MAX_PARAGRAPHS_LABEL"
