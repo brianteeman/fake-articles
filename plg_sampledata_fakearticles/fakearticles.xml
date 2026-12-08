@@ -116,7 +116,7 @@
                     default="0"
                     class="btn-group btn-group-yesno"
                     layout="joomla.form.field.radio.switcher"
-                >
+                    >
                     <option value="1">JYES</option>
                     <option value="0">JNO</option>
                 </field>
@@ -125,7 +125,7 @@
                     type="list"
                     label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_FULL_IMAGE_SIZE_LABEL"
                     default="800x600"
-                >
+                    >
                     <option value="800x600">800x600 (4:3)</option>
                     <option value="800x450">800x450 (16:9)</option>
                 </field>
