@@ -13,12 +13,14 @@ namespace Teeman\Plugin\SampleData\FakeArticles\Extension;
 use Joomla\CMS\Event\Plugin\AjaxEvent;
 use Joomla\CMS\Event\SampleData\GetOverviewEvent;
 use Joomla\CMS\Filter\OutputFilter;
+use Joomla\CMS\Http\HttpFactory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Session\Session;
 use Joomla\CMS\Workflow\Workflow;
 use Joomla\Database\DatabaseAwareTrait;
 use Joomla\Event\SubscriberInterface;
+use Joomla\Filesystem\Folder;
 
 /**
  * Sample Data plugin for generating dummy articles.
@@ -116,6 +118,26 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
         $introMaxParagraphs = max($introMinParagraphs, min(10, (int) $this->params->get('intro_max_paragraphs', 2)));
         $introMinSentences = max(1, min(10, (int) $this->params->get('intro_min_sentences', 2)));
         $introMaxSentences = max($introMinSentences, min(20, (int) $this->params->get('intro_max_sentences', 3)));
+        $includeIntroImage = (bool) $this->params->get('include_intro_image', 0);
+        $includeFullImage = (bool) $this->params->get('include_full_image', 0);
+        $imageFolder = trim(str_replace('\\', '/', (string) $this->params->get('image_folder', 'images/test-articles')), '/');
+        $introImageSize = (string) $this->params->get('intro_image_size', '400x300');
+        $fullImageSize = (string) $this->params->get('full_image_size', '800x600');
+
+        if ($includeIntroImage || $includeFullImage) {
+            if ($imageFolder === '' || str_contains($imageFolder, '..') || str_starts_with($imageFolder, 'media/')) {
+                throw new \RuntimeException(Text::_('PLG_SAMPLEDATA_FAKEARTICLES_ERROR_FOLDER'));
+            }
+
+            $imageDirectory = JPATH_ROOT . '/' . $imageFolder;
+
+            if (!is_dir($imageDirectory) && !Folder::create($imageDirectory)) {
+                throw new \RuntimeException(Text::_('PLG_SAMPLEDATA_FAKEARTICLES_ERROR_CREATE_FOLDER'));
+            }
+        }
+
+        $introDimensions = $this->getImageDimensions($introImageSize, ['400x300', '400x225'], [400, 300]);
+        $fullDimensions = $this->getImageDimensions($fullImageSize, ['800x600', '800x450'], [800, 600]);
 
         if ($categoryId < 1 || !$this->categoryExists($categoryId)) {
             throw new \RuntimeException(Text::_('PLG_SAMPLEDATA_FAKEARTICLES_ERROR_CATEGORY'));
@@ -132,12 +154,35 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
         $usedAliases = [];
 
         for ($i = 0; $i < $count; $i++) {
+            $createdImageFiles = [];
+
             try {
                 $title = $this->generateArticleTitle($sentences, $usedAliases, $categoryId);
                 $paragraphCount = random_int($minParagraphs, $maxParagraphs);
                 $introParagraphCount = random_int($introMinParagraphs, $introMaxParagraphs);
                 $introtext = $this->buildArticleText($sentences, $introParagraphCount, $introMinSentences, $introMaxSentences);
                 $fulltext = $this->buildArticleText($sentences, $paragraphCount, 3, 6);
+
+                $images = [];
+                $imageAlt = Text::_('PLG_SAMPLEDATA_FAKEARTICLES_IMAGE_ALT');
+
+                if ($includeIntroImage) {
+                    $imagePath = $this->downloadArticleImage($introDimensions[0], $introDimensions[1], $imageFolder, 'intro');
+                    if ($imagePath !== '') {
+                        $images['image_intro'] = $imagePath;
+                        $images['image_intro_alt'] = $imageAlt;
+                        $createdImageFiles[] = JPATH_ROOT . '/' . $imagePath;
+                    }
+                }
+
+                if ($includeFullImage) {
+                    $imagePath = $this->downloadArticleImage($fullDimensions[0], $fullDimensions[1], $imageFolder, 'full');
+                    if ($imagePath !== '') {
+                        $images['image_fulltext'] = $imagePath;
+                        $images['image_fulltext_alt'] = $imageAlt;
+                        $createdImageFiles[] = JPATH_ROOT . '/' . $imagePath;
+                    }
+                }
                 $article = $this->getApplication()
                     ->bootComponent('com_content')
                     ->getMVCFactory()
@@ -158,7 +203,7 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
                     'publish_up' => \Joomla\CMS\Factory::getDate()->toSql(),
                     'attribs' => '{}',
                     'metadata' => '{}',
-                    'images' => '{}',
+                    'images' => json_encode($images, JSON_THROW_ON_ERROR),
                     'urls' => '{}',
                     'version' => 1,
                     'ordering' => 0,
@@ -179,11 +224,64 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
 
                 $created++;
             } catch (\Throwable $e) {
+                foreach ($createdImageFiles as $imageFile) {
+                    if (is_file($imageFile)) {
+                        @unlink($imageFile);
+                    }
+                }
+
                 $failed++;
             }
         }
 
         return ['created' => $created, 'failed' => $failed];
+    }
+
+
+    /**
+     * Resolve a configured image size to its width and height.
+     */
+    private function getImageDimensions(string $size, array $allowed, array $default): array
+    {
+        if (!in_array($size, $allowed, true)) {
+            return $default;
+        }
+
+        return array_map('intval', explode('x', $size));
+    }
+
+    /**
+     * Fetch a sample image from Lorem Picsum and save it locally.
+     *
+     * Image failures are deliberately non-fatal: the article can still be created.
+     */
+    private function downloadArticleImage(int $width, int $height, string $imageFolder, string $prefix): string
+    {
+        $filename = $prefix . '-' . bin2hex(random_bytes(8)) . '.jpg';
+        $destination = JPATH_ROOT . '/' . $imageFolder . '/' . $filename;
+        $url = 'https://picsum.photos/seed/' . bin2hex(random_bytes(8)) . '/' . $width . '/' . $height;
+
+        try {
+            $response = HttpFactory::getHttp()->get($url, [], 60);
+
+            if ((int) $response->code !== 200) {
+                return '';
+            }
+
+            $imageInfo = @getimagesizefromstring($response->body);
+
+            if ($imageInfo === false || strlen($response->body) < 100 || strlen($response->body) > 10 * 1024 * 1024) {
+                return '';
+            }
+
+            if (file_put_contents($destination, $response->body) === false) {
+                return '';
+            }
+
+            return $imageFolder . '/' . $filename;
+        } catch (\Throwable $e) {
+            return '';
+        }
     }
 
     /**
