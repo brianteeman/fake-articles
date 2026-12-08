@@ -96,15 +96,16 @@
                     default="0"
                     class="btn-group btn-group-yesno"
                     layout="joomla.form.field.radio.switcher"
-                >
-                    <option value="1">JYES</option>
+                    >
                     <option value="0">JNO</option>
+                    <option value="1">JYES</option>
                 </field>
                 <field
                     name="intro_image_size"
                     type="list"
                     label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_INTRO_IMAGE_SIZE_LABEL"
                     default="400x300"
+                    validdate="options"
                     >
                     <option value="400x300">400x300 (4:3)</option>
                     <option value="400x225">400x225 (16:9)</option>
@@ -117,14 +118,15 @@
                     class="btn-group btn-group-yesno"
                     layout="joomla.form.field.radio.switcher"
                     >
-                    <option value="1">JYES</option>
                     <option value="0">JNO</option>
+                    <option value="1">JYES</option>
                 </field>
                 <field
                     name="full_image_size"
                     type="list"
                     label="PLG_SAMPLEDATA_FAKEARTICLES_FIELD_FULL_IMAGE_SIZE_LABEL"
                     default="800x600"
+                    validdate="options"
                     >
                     <option value="800x600">800x600 (4:3)</option>
                     <option value="800x450">800x450 (16:9)</option>
