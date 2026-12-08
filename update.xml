@@ -6,7 +6,7 @@
         <element>fakearticles</element>
         <type>plugin</type>
         <folder>sampledata</folder>
-        <version>0.2.0</version>
+        <version>1.0.0</version>
         <client>administrator</client>
         <downloads>
             <downloadurl type="upgrade" format="zip">https://github.com/brianteeman/fake-articles/releases/latest/download/plg_sampledata_fakearticles.zip</downloadurl>
