@@ -294,6 +294,6 @@ final class FakeArticles extends CMSPlugin implements SubscriberInterface
             }
         }
 
-        throw new \\RuntimeException('Unable to generate a unique article title from the sample text.');
+        throw new \RuntimeException('Unable to generate a unique article title from the sample text.');
     }
 }
