@@ -5,7 +5,7 @@
         <type>plugin</type>
         <version>1.0.0</version>
         <releasedate>2026-12-08</releasedate>
-        <infourl>https://github.com/brianteeman/fake-articles</infour>
+        <infourl>https://github.com/brianteeman/fake-articles</infourl>
         <description>Initial release of Fake Articles.</description>
         <children>
             <child>
